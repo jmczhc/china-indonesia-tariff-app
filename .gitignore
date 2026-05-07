@@ -1,0 +1,49 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.class
+.pytest_cache/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 开发过程中的敏感/临时文件
+.claude/
+.env
+*.log
+
+# macOS 系统垃圾
+.DS_Store
+
+# 数据隐私 (如果 data 文件夹包含原始敏感数据，建议忽略)
+# data/ 
+# raw data files
+*.xlsx
+*.pdf
+
+# evaluation logs
+evaluation/
+
+# python cache
+__pycache__/
+*.pyc
+
+# environment
+.env
+
+# macOS system files
+.DS_Store
+
+# node (if any frontend deps later)
+node_modules/
+
+# regeneratable intermediate parser outputs (sample_tariffs.json is the
+# only data artifact we ship; the others are produced by parse_cn_*.py)
+data/processed/cn_2024_chapters_1_to_4.json
+data/processed/cn_master_chapters_1_to_4.json
+
+# build documentation kept local
+build_documentation.md
+

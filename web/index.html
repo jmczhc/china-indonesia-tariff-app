@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CN ↔ ID Tariff Mapper</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>China ↔ Indonesia Tariff Mapper</h1>
+    <p class="tagline">
+      Maps product descriptions / HS codes / local codes between
+      <strong>China (10-digit)</strong> and <strong>Indonesia (8-digit BTKI)</strong>.
+    </p>
+    <div class="disclaimer">
+      ⚠️ Decision support only — not a binding customs classification.
+      Data: <strong>China GACC 2024 commodity-code master (real CN10 + MFN + VAT + 申报要素, effective 2024-01-01)
+      + WITS 2022 (English descriptions + bilateral rates)
+      + Indonesia BTKI 2022 chapters 1, 2, 4 (real ID8)</strong>.
+      Coverage: HS chapters 01–04 (live animals, meat, fish, dairy &amp; eggs).
+      Verify against
+      <a href="http://www.customs.gov.cn/" target="_blank" rel="noopener">customs.gov.cn</a>
+      and
+      <a href="https://insw.go.id/" target="_blank" rel="noopener">insw.go.id</a>.
+    </div>
+  </header>
+
+  <main>
+    <form id="search-form">
+      <label for="query">Query</label>
+      <input
+        id="query"
+        type="text"
+        placeholder="e.g. wireless earbuds, 8517620000, 851762"
+        autofocus
+        required
+      />
+
+      <fieldset class="targets">
+        <legend>Target country</legend>
+        <label><input type="radio" name="target" value="ID" checked /> Indonesia (BTKI 8-digit)</label>
+        <label><input type="radio" name="target" value="CN" /> China (10-digit)</label>
+      </fieldset>
+
+      <button type="submit" id="submit-btn">Search</button>
+    </form>
+
+    <section id="meta" class="meta hidden"></section>
+    <section id="results"></section>
+  </main>
+
+  <footer>
+    <small>v0.1 prototype • Sources: China Customs Tariff, BTKI 2022 (subset)</small>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

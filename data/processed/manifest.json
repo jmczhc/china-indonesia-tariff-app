@@ -1,0 +1,64 @@
+{
+  "ingested_on": "2026-05-07",
+  "data_year": 2022,
+  "row_counts": {
+    "cn": 456,
+    "id": 268,
+    "total": 724,
+    "cn_with_real_extension": 456,
+    "id_with_real_extension": 130
+  },
+  "hs_chapters_covered": [
+    "01",
+    "02",
+    "03",
+    "04"
+  ],
+  "sources": [
+    {
+      "name": "China GACC 2024 commodity-code master (effective 2024-01-01)",
+      "file": "2024\u6700\u65b0\u5546\u54c1\u7f16\u7801\u548c\u7533\u62a5\u8981\u7d20\uff082024.01.01\uff09.xlsx",
+      "url": "http://www.customs.gov.cn/",
+      "year": 2024,
+      "provides": "Real CN10 codes, Chinese descriptions, MFN / general / VAT / consumption-tax rates, and the official customs declaration elements (\u7533\u62a5\u8981\u7d20) for chapters 1-4 (706 rows)"
+    },
+    {
+      "name": "WITS Country-TariffData (CHN)",
+      "file": "WITS-CHN_2022_tariffdata.xlsx",
+      "url": "https://wits.worldbank.org/CountryProfile/en/Country/CHN/Year/2022",
+      "year": 2022,
+      "provides": "Canonical English HS6 descriptions and bilateral applied rates against IDN"
+    },
+    {
+      "name": "WITS Country-TariffData (IDN)",
+      "file": "WITS-IDN_2022_tariffdata.xlsx",
+      "url": "https://wits.worldbank.org/CountryProfile/en/Country/IDN/Year/2022",
+      "year": 2022,
+      "provides": "Indonesia HS6 descriptions, MFN rates, bilateral applied rates against CHN"
+    },
+    {
+      "name": "Indonesia BTKI 2022 chapters 1, 2, 4 (DGCE PDF, OCR)",
+      "files": [
+        "d4ffeb744a3ac786f5bf0ad344b0982e-chapter-1-(converted).pdf",
+        "211e2e72b754ec0608f783fceb68c597-chapter-2-(converted).pdf",
+        "29f219ed9b96f2570a04f7ecfcdb0854-chapter-4-(converted).pdf"
+      ],
+      "url": "https://insw.go.id/",
+      "year": 2022,
+      "provides": "Real ID8 codes for chapters 1, 2, 4 (Tesseract-extracted)"
+    },
+    {
+      "name": "WCO HS 2022 nomenclature",
+      "url": "https://www.wcoomd.org/",
+      "provides": "English HS6 description text for chapter 4 (not covered by WITS export)"
+    }
+  ],
+  "data_status": "real_ingested_multi_source",
+  "limitations": [
+    "Indonesia-side ID8 coverage depends on Tesseract OCR of image PDFs; ~130 codes recovered out of an estimated 250-300. Uncovered HS6 codes fall back to HS6.",
+    "Coverage spans HS chapters 01-04 only (Section I excluding chapter 5).",
+    "Bilateral applied rates (CN <-> ID under ACFTA) come from WITS 2022; chapter 4 has no bilateral applied rate in the supplied dataset.",
+    "China rates come from the GACC 2024 commodity-code master (effective 2024-01-01). Indonesia MFN rates come from WITS 2022.",
+    "Declaration elements (\u7533\u62a5\u8981\u7d20) shown alongside Chinese codes are translated from official GACC names; uncommon element names fall back to Chinese."
+  ]
+}
